@@ -118,12 +118,13 @@ class RecordingRecoveryTest {
         override val sessionModelId get() = sessionOverride ?: selected
         var installed = true
         var warmingUp = false
+        var decoded = "saved words"
         val heard = mutableListOf<Float>()
         override fun checkInstalled() { check(installed) { "Missing downloaded model." } }
         override suspend fun ensureReady() { if (warmingUp) awaitCancellation() }
         override suspend fun stream(owner: Any, read: suspend () -> FloatArray?, update: (String) -> Unit): Boolean {
             heard.clear()
-            while (true) { val chunk = read() ?: break; heard.addAll(chunk.toList()); update("saved words") }
+            while (true) { val chunk = read() ?: break; heard.addAll(chunk.toList()); update(decoded) }
             return true
         }
         override suspend fun transcribe(audio: FloatArray, owner: Any) = "saved words"
@@ -183,6 +184,36 @@ class RecordingRecoveryTest {
         assertEquals(0, mic.starts)
         assertEquals("saved words", current.completedText.value)
         assertEquals(2, saved.load()!!.samples)
+        current.pause()
+    }
+
+    @Test fun completedNemotronRetryFormatsAfterPolishAndKeepsRawDraft() = runTest {
+        val saved = store()
+        val draft = saved.begin(NEMOTRON_MODEL)
+        saved.append(draft.id, shortArrayOf(1200, 2000), 2)
+        val raw = "आज Sonnet five point five try करो"
+        val speech = Speech().apply { selected = NEMOTRON_MODEL; decoded = raw }
+        val mic = Microphone()
+        val current = controller(saved, speech, mic, polish = { input ->
+            assertEquals(raw, input)
+            "$input।"
+        })
+        current.retrySavedAudio(); runCurrent()
+        assertEquals(0, mic.starts)
+        assertEquals(raw, saved.load()!!.raw)
+        assertEquals("aaj Sonnet 5.5 try karo.", saved.load()!!.completed)
+        assertEquals(saved.load()!!.completed, current.completedText.value)
+        current.pause()
+    }
+
+    @Test fun deviceRetryBypassesTheDownloadedModelFormatter() = runTest {
+        val saved = store()
+        val draft = saved.begin(DEVICE_SPEECH)
+        val raw = "आज five point five"
+        saved.partial(draft.id, raw)
+        val current = controller(saved, Speech(), Microphone())
+        current.retrySavedAudio(); runCurrent()
+        assertEquals(raw, current.completedText.value)
         current.pause()
     }
 

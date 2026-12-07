@@ -20,7 +20,19 @@ Starting revision `f5b05d1bc` includes the earlier Apex and Backtrack work. [PR 
 
 ## Branch and review snapshot
 
-At the November 2 inspection:
+### December 7 format change
+
+Branch `fix/nemotron-roman-hindi-version-digits` is based on `main` at `a04d0a250`. This change does not modify
+the recognizer, settings or model assets. Final downloaded-engine results convert clear spoken decimals; only
+Nemotron's final output Romanizes Hindi. Raw and live recognition, Android device speech and already completed
+drafts stay as they were. No new download or cloud call is involved.
+
+Five formatter JUnit tests passed on the host (Java 8 target). The full Android Gradle build and controller
+unit suite could not start locally because the Gradle wrapper download was unreachable. Check PR CI, then
+dictate the same English/Hinglish samples on a phone with cleanup both off and on; check stop-to-insert time
+and Roman spelling before merging. No APK or device result is claimed.
+
+### Historical November 2 inspection
 
 - `main`: `9145b9dfc`, merge of [PR #31](https://github.com/hardikk-gupta/alter-keyboard/pull/31)
   (checked Moonshine streaming, visible errors, Nemotron error reasons, documentation handoff).
@@ -30,7 +42,7 @@ At the November 2 inspection:
 - These are snapshots, not permanent assertions. Fetch/inspect Git and PR status at the next session.
   Do not merge, close or replace PR #32 automatically; the repository owner merges.
 
-## Product state
+## Product state at the November 2 inspection
 
 The app is a FUTO-derived full Android keyboard with ALTER voice UI and a shared restricted dictation agent.
 It does not require the main ALTER app and does not execute dictated commands or send messages automatically.
