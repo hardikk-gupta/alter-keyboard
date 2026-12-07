@@ -143,3 +143,12 @@ Context may be provided in tagged blocks. Use them when present:
 ## Output contract
 Return exactly one thing: the final cleaned text, ready to be inserted at the
 cursor. Nothing before it, nothing after it.
+
+## Keyboard-only final output rules
+
+Do not ask the recognizer or the optional cleanup editor to translate speech or guess unclear numbers.
+After cleanup (or its deterministic fallback), the keyboard's final downloaded-model formatter converts
+clear point/dot numbers, keeping zeros and each version component: “Sonnet five point five” → “Sonnet 5.5”;
+“version two point zero point thirteen” → “version 2.0.13”. Leave phrases like “I made a point” alone.
+For Nemotron only, turn Devanagari Hindi into Roman letters without changing the language. Preserve existing
+English text, the native live preview, and raw recognition. Do not apply this step to Android system dictation.

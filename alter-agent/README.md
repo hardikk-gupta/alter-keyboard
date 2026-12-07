@@ -58,8 +58,10 @@ insertion still requires a successful final ASR result and validation.
 
 Cleanup is opt-in and uses only Qwen3 1.7B. It runs for every dictation language, including Hindi; short/simple
 phrases skip inference. Apex writes Roman Hinglish itself; Nemotron's automatic mode can produce mixed script.
-The host preserves native script: no IndicConformer routing, Whisper language detector, IndicXlit or ICU
-Romanization is active. Learned-word rules are explicit local corrections, not continual model training.
+The host keeps raw recognition in its native script. ALTER Keyboard formats finalized Nemotron Hindi as Roman
+letters and downloaded-engine decimals as digits after this shared agent returns. No IndicConformer routing,
+Whisper language detector, IndicXlit or ICU Romanization is active. Learned-word rules are explicit local
+corrections, not continual model training.
 Handy and the small Whisper/Oriserve Swift experiments and their alternate protocols are retired.
 
 See [current speech/cleanup choices](../docs/VOICE_MODELS.md) and

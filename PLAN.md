@@ -88,3 +88,9 @@ Use the processing pill's existing radial timing to light and move ASCII symbols
 Build on the merged ASCII pill. Restyle the default key palette, shared settings sections and setup controls. Use yellow for compact activity cues. Check the Android build, voice tests, documentation links and inventory. Verify appearance on a phone separately.
 
 [Draft PR #39](https://github.com/hardikk-gupta/alter-keyboard/pull/39). The arm64 debug build passed, all 66 voice tests passed, and apksigner verified the preview APK. The local preview uses a development key. No Android device was connected for visual acceptance.
+
+## December 7 task: Nemotron Roman Hindi and spoken version numbers
+
+Keep the selected speech engine and its native recognition, audio and raw draft. Add a final, offline formatting step for completed downloaded-engine dictation: transliterate only Nemotron's Devanagari text into readable Roman Hindi, then normalize clear spoken dot/point-separated numbers for all downloaded engines. Keep Android device recognition, other engines' scripts, and already completed drafts unchanged. Do not restore retired models or add services, dependencies, native libraries, or downloads.
+
+Validate with JVM fixtures for mixed scripts, name/number forms, ordinary speech, protected literals and model scope; verify the capture/retry handoff and run Gradle checks here if the environment permits. Open a pull request without merging or shipping an APK.

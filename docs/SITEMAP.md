@@ -110,7 +110,7 @@ audio continues processing to the clipboard.
 Open ALTER voice → Speech → Speech → Nemotron 3.5 Streaming · Q4 · experimental.
 Download the 496 MB model, then select it. An existing selection remains active during download.
 Record English/Hindi, compare with the previous model, and reselect the previous model at any time.
-Nemotron keeps its native script (Devanagari for Hindi); for Roman-letter Hinglish choose Oriserve Hinglish Apex.
+Nemotron can show Devanagari while you speak; after you stop, final Hindi text is written in Roman letters.
 See [the experiment guide](NEMOTRON_EXPERIMENT.md) for test results and phone acceptance.
 
 ### Pill mode
@@ -189,8 +189,10 @@ Parakeet Unified (streaming English), Akshar v4 and Shruti (ARM64 Hindi/Hinglish
 Oriserve Hinglish Apex (Roman Hinglish), Parakeet 110M CTC INT8 or TDT
 FP16 (English), Nemotron Q4 (multilingual), Moonshine Medium (English), or Android on-device recognition (Android
 12+ when available). Qwen3 1.7B INT8 is the only optional cleanup model and also cleans Hindi and Hinglish.
-Models download on demand with pinned size/hash checks. There is no external language detector, automatic engine
-switch or transliteration layer: Apex writes Roman Hinglish itself and the other engines keep their native script.
+Models download on demand with pinned size/hash checks. There is no external language detector or automatic
+engine switch. Apex writes Roman Hinglish itself. Nemotron keeps its original recognition and live preview,
+then writes Hindi in Roman letters in the final result. Downloaded recognizers format clear spoken decimals
+and version numbers (e.g. “Sonnet five point five” → “Sonnet 5.5”). Android system dictation is unchanged.
 
 Voice settings show one row per model: name, size/selection and download/delete, with progress or errors
 only when needed. Tap a downloaded row to select it. Language appears for Nemotron/device recognition;

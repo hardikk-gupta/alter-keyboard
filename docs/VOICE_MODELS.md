@@ -10,7 +10,7 @@ Settings → ALTER voice offers:
 | Oriserve Hinglish Apex | Hindi + English, Roman letters ("kya tum free ho") | ~874 MB |
 | Parakeet CTC INT8 | English | ~104 MB |
 | Parakeet TDT FP16 | English | ~229 MB |
-| Nemotron Q4 | Multilingual, native script | ~496 MB |
+| Nemotron Q4 | Multilingual; Roman Hindi in final output | ~496 MB |
 | Moonshine Medium | English | ~269 MB |
 | Android on-device recognition | Installed system languages | No app model download; Android 12+ and provider required |
 
@@ -18,8 +18,15 @@ Qwen3 1.7B INT8 (~1.75 GB) is the only optional dictation cleanup editor, for En
 replaced LFM2.5 350M, whose languages do not include Hindi. The existing conservative instructions, validation and
 timeout fallback remain, and the old rule that skipped cleanup for Hindi is removed. Short/simple dictation skips
 model cleanup.
-There is no model training, neural/script transliteration, external language detector or automatic engine switch.
+There is no model training, neural transliterator, external language detector or automatic engine switch.
 Nemotron's own multilingual Automatic mode and Android's own supported language detection remain native features.
+On completed Nemotron dictation, an offline formatter transliterates Devanagari Hindi into Roman letters without
+translating the words; the live preview and raw draft keep the original recognition. Roman spellings are
+rule-based and can differ for unfamiliar words or names. No extra setup or model download is needed.
+After optional cleanup, clear spoken decimal/version phrases become digits for downloaded speech engines,
+including zeroes in “GPT five point zero one” → “GPT 5.01”. Ordinary text, Roman words, URLs, email
+addresses and backticked code are preserved by this formatter, apart from unambiguous decimal phrases.
+Android's built-in recognition follows the existing path.
 
 The small Whisper/Oriserve Swift variants, Moonshine Tiny/Small, Handy, IndicConformer, Whisper LID and IndicXlit
 stay removed (their Hindi was not good enough). ICU4J/full ONNX Java dependencies stay removed. The Handy JNI

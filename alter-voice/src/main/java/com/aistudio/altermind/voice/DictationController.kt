@@ -100,7 +100,8 @@ class DictationController internal constructor(private val context: Context, pri
                     publishCompleted(generation, draft.completed)
                     return@launch
                 }
-                mutableBackend.value = if (!capture && retiredRecording(draft.model)) checkNotNull(speech.selected) else draft.model
+                val backend = if (!capture && retiredRecording(draft.model)) checkNotNull(speech.selected) else draft.model
+                mutableBackend.value = backend
                 if (draft.model == DEVICE_SPEECH) {
                     if (!capture) { finishTranscript(generation, draft.id, draft.deviceText, preview); return@launch }
                     val session = DeviceSpeechSession(context)
@@ -186,7 +187,7 @@ class DictationController internal constructor(private val context: Context, pri
                     }
                     producer?.join()
                 }
-                finishTranscript(generation, draft.id, mutableText.value, preview)
+                finishTranscript(generation, draft.id, mutableText.value, preview, backend)
             } catch (e: CancellationException) { throw e }
             catch (e: Throwable) {
                 currentCoroutineContext().ensureActive()
@@ -207,13 +208,16 @@ class DictationController internal constructor(private val context: Context, pri
         task.start()
     }
 
-    private suspend fun finishTranscript(generation: Int, id: String, raw: String, preview: LiveDictationCleanup? = null) {
+    private suspend fun finishTranscript(generation: Int, id: String, raw: String,
+        preview: LiveDictationCleanup? = null, downloadedBackend: String? = null) {
         currentCoroutineContext().ensureActive()
         if (generation != epoch) return
         mutableStarting.value = false; mutableProcessing.value = true; mutableRecording.value = false; mutableLevel.value = 0f; mutableStatus.value = "Finishing text…"
         synchronized(this) { if (generation == epoch) drafts.raw(id, raw) }
         val transcript = requireDictationSpeech(raw)
-        val result = requireDictationSpeech(preview?.finish(transcript) ?: polish(transcript))
+        val polished = requireDictationSpeech(preview?.finish(transcript) ?: polish(transcript))
+        val result = if (downloadedBackend != null)
+            DictationOutputFormat.format(polished, downloadedBackend == NEMOTRON_MODEL) else polished
         currentCoroutineContext().ensureActive()
         synchronized(this) {
             if (generation == epoch) { drafts.complete(id, result); publishCompleted(generation, result) }

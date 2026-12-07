@@ -664,3 +664,12 @@ Updated the processing animation to match the selected preview. Three fixed rows
 Restyled the default action key, setup buttons, dialogs and shared settings sections in neutral tones. Yellow marks progress and voice activity. Checked Markdown inventory coverage, relative links in changed guides and whitespace. Device appearance awaits review.
 
 [Draft PR #39](https://github.com/hardikk-gupta/alter-keyboard/pull/39). The arm64 debug build passed, all 66 voice tests passed, and apksigner verified the preview APK. The local preview uses a development key. No Android device was connected for visual acceptance.
+
+## December 7, 2026 — Nemotron Roman Hindi and version digits
+
+- Format completed downloaded-engine text independently of the optional editor. Nemotron alone turns Hindi
+  script into Roman letters; recognizable spoken decimal/version phrases become digits across downloaded models.
+  No new speech model, download or translation; the native preview, stored raw text and Android dictation stay unchanged.
+- Five isolated JVM formatter tests passed, including Hindi/English code-switching, zero preservation,
+  unchanged ordinary speech, and URLs/email/code. Added controller retry/Android-bypass regression coverage.
+  Full Gradle build and Android unit execution blocked locally at the wrapper download; phone checks pending.

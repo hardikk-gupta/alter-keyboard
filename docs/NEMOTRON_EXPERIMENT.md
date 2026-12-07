@@ -61,8 +61,10 @@ and Android compilation cannot establish phone speed or competitive accuracy.
 ## Language selection and failure diagnostics
 
 English maps to `en-US`, Hindi to `hi-IN` and Automatic to a null native hint. All use Nemotron itself;
-no separate Hindi model, routing download or transliteration is inserted. Selecting Hindi can make
-English speech appear phonetically in Hindi script; it is not a request to translate into English.
+no separate Hindi model or routing download is inserted. Selecting Hindi can make English speech
+appear phonetically in Hindi script. Live revisions and the raw draft still preserve native recognition.
+Only completed output applies offline Roman Hindi formatting and clear spoken-number conversion;
+this is not English translation and does not correct recognition errors.
 
 PR #31 adds native operation/status messages and locale information at start failures, with a short
 foreground error Toast. It does not force Automatic to English. Both Android ABI libraries are rebuilt.
