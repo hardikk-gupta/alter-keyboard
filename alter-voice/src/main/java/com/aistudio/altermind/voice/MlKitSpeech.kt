@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal class MlKitSpeech(private val client: SpeechRecognizer) : StreamingSpeech {
     companion object {
@@ -39,10 +40,15 @@ internal class MlKitSpeech(private val client: SpeechRecognizer) : StreamingSpee
         input.use {
             ParcelFileDescriptor.AutoCloseOutputStream(output).use { sink ->
                 AudioSource.fromPfd(input, AudioSource.Mode.STREAMING, format).use { source ->
+                    val reachedEnd = AtomicBoolean(false)
                     val writer = launch(Dispatchers.IO) {
                         sink.use {
                             while (true) {
-                                val samples = read() ?: break
+                                val samples = read()
+                                if (samples == null) {
+                                    reachedEnd.set(true)
+                                    break
+                                }
                                 val bytes = ByteArray(samples.size * 2)
                                 samples.forEachIndexed { i, value ->
                                     val pcm = (value * 32768).toInt().coerceIn(-32768, 32767)
@@ -66,7 +72,7 @@ internal class MlKitSpeech(private val client: SpeechRecognizer) : StreamingSpee
                                 else -> Unit
                             }
                         }
-                        check(writer.isCompleted) { "ML Kit ended before all recorded audio was processed." }
+                        check(reachedEnd.get()) { "ML Kit ended before all recorded audio was processed." }
                         update(finalized.joinToString(" "))
                     } finally {
                         writer.cancel()

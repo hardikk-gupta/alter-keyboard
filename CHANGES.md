@@ -675,3 +675,5 @@ Restyled the default action key, setup buttons, dialogs and shared settings sect
   Full Gradle build and Android unit execution blocked locally at the wrapper download; phone checks pending.
 
 Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.
+
+The experimental recognizers compile against ML Kit beta1. The voice suite passed 73 tests. Basic tracks end of input separately from worker completion so a final response arriving at pipe close can be accepted.
