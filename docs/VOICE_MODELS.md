@@ -10,6 +10,8 @@ Settings → ALTER voice offers:
 | Oriserve Hinglish Apex | Hindi + English, Roman letters ("kya tum free ho") | ~874 MB |
 | Parakeet CTC INT8 | English | ~104 MB |
 | Parakeet TDT FP16 | English | ~229 MB |
+| ML Kit Basic | English (US) or Hindi (beta), Android 12+ with available system service | System-managed |
+| Nemotron Q6_K | Multilingual, experimental | ~621 MB |
 | Nemotron Q4 | Multilingual; Roman Hindi in final output | ~496 MB |
 | Moonshine Medium | English | ~269 MB |
 | Android on-device recognition | Installed system languages | No app model download; Android 12+ and provider required |
@@ -118,3 +120,5 @@ Akshar and Shruti use the Android ARM64 static Needle engine from revision `d6c7
 The English models produced the same words on this clip. CTC included the final period. The model picker preserves the earlier installed models’ priority when recovering a missing selection.
 
 **Nothing Phone (2).** No physical device was connected. Airplane-mode capture, first partial, stop-to-final latency, WER on representative recordings, peak RAM and sustained thermal performance remain unmeasured. The 560 ms context and one-second batch sizes are configuration values.
+
+For a device comparison, replay identical 16 kHz mono Hinglish recordings with cleanup disabled. Score word errors against the same reference and report cold and warm stop-to-final latency, peak process PSS (including the speech service), and energy over repeated equal-duration runs. Record phone, Android version, locale and thermal conditions.

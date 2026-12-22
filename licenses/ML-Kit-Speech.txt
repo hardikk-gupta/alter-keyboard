@@ -1,0 +1,3 @@
+Google ML Kit GenAI Speech Recognition 1.0.0-beta1 is distributed under the ML Kit Terms of Service.
+https://developers.google.com/ml-kit/terms
+The SDK archive includes its third-party license notices.

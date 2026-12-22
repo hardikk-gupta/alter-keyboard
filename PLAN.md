@@ -94,3 +94,6 @@ Build on the merged ASCII pill. Restyle the default key palette, shared settings
 Keep the selected speech engine and its native recognition, audio and raw draft. Add a final, offline formatting step for completed downloaded-engine dictation: transliterate only Nemotron's Devanagari text into readable Roman Hindi, then normalize clear spoken dot/point-separated numbers for all downloaded engines. Keep Android device recognition, other engines' scripts, and already completed drafts unchanged. Do not restore retired models or add services, dependencies, native libraries, or downloads.
 
 Validate with JVM fixtures for mixed scripts, name/number forms, ordinary speech, protected literals and model scope; verify the capture/retry handoff and run Gradle checks here if the environment permits. Open a pull request without merging or shipping an APK.
+
+## Experimental speech comparison
+Retain Q4, pin Q6 from the same upstream revision and expose explicit Hindi and English ML Kit Basic choices on Android 12+. Reuse keyboard PCM for streaming and draft replay. Validate compilation and voice tests, then compare identical recordings on the phone.

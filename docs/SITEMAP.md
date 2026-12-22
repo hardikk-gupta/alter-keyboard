@@ -218,3 +218,5 @@ The following are repository documents, not additional screens in the app:
 [HANDOFF.md](../HANDOFF.md) → [PLAN.md](../PLAN.md) → [CHANGES.md](../CHANGES.md).
 [Development setup](DEVELOPMENT.md) and the [complete Markdown inventory](MARKDOWN_INDEX.md) keep setup,
 validation and documentation ownership available to the next agent without relying on chat or temporary files.
+
+Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.
