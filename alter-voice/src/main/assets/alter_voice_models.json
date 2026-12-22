@@ -245,6 +245,31 @@
       "contextTokens": 480000
     },
     {
+      "id": "nemotron-3.5-streaming-q6",
+      "displayName": "Nemotron \u00b7 Q6",
+      "tier": "Speech",
+      "description": "Multilingual",
+      "family": "Nemotron",
+      "version": "53ce288f69326b415aeef030cfcb02a08a8096dd",
+      "repository": "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+      "filename": "nemotron-3.5-asr-streaming-0.6b-Q6_K.gguf",
+      "downloadUrl": "https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/resolve/53ce288f69326b415aeef030cfcb02a08a8096dd/nemotron-3.5-asr-streaming-0.6b-Q6_K.gguf",
+      "downloadBytes": 621356512,
+      "sha256": "4ff802c6207c4a7df23242003fd2aa849a1ab02bba6bc80c3db02e7e82606c28",
+      "license": "OpenMDW-1.1",
+      "modelType": "SPEECH",
+      "capabilities": [
+        "SPEECH_TRANSCRIPTION",
+        "MULTILINGUAL",
+        "STREAMING"
+      ],
+      "minimumRamBytes": 3221225472,
+      "recommendedRamBytes": 6442450944,
+      "backend": "CPU",
+      "cpuFallback": false,
+      "contextTokens": 480000
+    },
+    {
       "id": "moonshine-en-medium-adapter-ort",
       "displayName": "Moonshine Medium English \u00b7 adapter.ort",
       "tier": "Speech component",

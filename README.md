@@ -216,3 +216,5 @@ Streaming diagnostics: Moonshine uses checked native calls with one fresh stream
 foreground failures show a short error message as well as the pill icon. Nemotron retains native
 English/Hindi/Automatic choices and reports the native failure stage and reason. Both modes worked in
 host checks; device-specific failures and phone accuracy remain unverified. See [recognizer checks](docs/STREAMING_RECOGNIZER_CHECKS.md).
+
+Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.

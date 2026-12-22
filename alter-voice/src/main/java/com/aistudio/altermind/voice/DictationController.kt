@@ -217,7 +217,7 @@ class DictationController internal constructor(private val context: Context, pri
         val transcript = requireDictationSpeech(raw)
         val polished = requireDictationSpeech(preview?.finish(transcript) ?: polish(transcript))
         val result = if (downloadedBackend != null)
-            DictationOutputFormat.format(polished, downloadedBackend == NEMOTRON_MODEL) else polished
+            DictationOutputFormat.format(polished, downloadedBackend in setOf(NEMOTRON_MODEL, "nemotron-3.5-streaming-q6")) else polished
         currentCoroutineContext().ensureActive()
         synchronized(this) {
             if (generation == epoch) { drafts.complete(id, result); publishCompleted(generation, result) }

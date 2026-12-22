@@ -46,6 +46,7 @@ kotlin {
 }
 
 dependencies {
+  implementation("com.google.mlkit:genai-speech-recognition:1.0.0-beta1")
   api(project(":alter-agent"))
   implementation(files("libs/sherpa-onnx-2.0.3.jar"))
   implementation("org.apache.commons:commons-compress:1.27.1")

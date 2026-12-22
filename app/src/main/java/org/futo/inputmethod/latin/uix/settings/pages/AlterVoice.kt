@@ -191,7 +191,7 @@ fun AlterVoiceScreen(navController: NavHostController) {
     LaunchedEffect(refresh) {
         val saved = choices.find { it.id == models.recordingSelected }
         if (models.selected != VoiceSettings.DEVICE_SPEECH_ID && (saved == null || !saved.installed(models.store)))
-            choices.firstOrNull { it.installed(models.store) }?.let { use(it.id) }
+            choices.firstOrNull { it.files.isNotEmpty() && it.installed(models.store) }?.let { use(it.id) }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { refresh++ }
@@ -208,7 +208,11 @@ fun AlterVoiceScreen(navController: NavHostController) {
                 }
             }
             choices.forEach { choice ->
-                ModelRow(choice.name, choice.id, choice.files,
+                if (choice.files.isEmpty()) {
+                    SettingItem(title = choice.name, subtitle = choice.description, compact = true, onClick = { use(choice.id) }) {
+                        RadioButton(selected = selected == choice.id, onClick = null)
+                    }
+                } else ModelRow(choice.name, choice.id, choice.files,
                     remember(refresh) { choice.installed(models.store) }, selected == choice.id,
                     onUse = { use(choice.id) },
                     onDelete = { scope.launch {
@@ -224,7 +228,7 @@ fun AlterVoiceScreen(navController: NavHostController) {
                         onClick = { use(VoiceSettings.DEVICE_SPEECH_ID) })
                 }
             }
-            if (selected == VoiceSettings.DEVICE_SPEECH_ID || selected == "nemotron-3.5-streaming-q4") {
+            if (selected == VoiceSettings.DEVICE_SPEECH_ID || selected in setOf("nemotron-3.5-streaming-q4", "nemotron-3.5-streaming-q6")) {
                 val names = listOf(stringResource(R.string.alter_voice_language_auto),
                     stringResource(R.string.alter_voice_language_en_in), stringResource(R.string.alter_voice_language_hi_in))
                 DropDownPickerSettingItem(stringResource(R.string.alter_voice_language_title), VoiceSettings.LANGUAGES, language,

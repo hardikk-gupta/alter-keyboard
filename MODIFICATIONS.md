@@ -183,3 +183,5 @@ host checks; device-specific failures and phone accuracy remain unverified. See 
 ## Keyboard accent redesign
 
 The default skin uses neutral primary controls and outlined graphite settings groups. Setup and voice download progress use a thin yellow line. The ASCII voice control retains its yellow highlights.
+
+Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.

@@ -673,3 +673,5 @@ Restyled the default action key, setup buttons, dialogs and shared settings sect
 - Five isolated JVM formatter tests passed, including Hindi/English code-switching, zero preservation,
   unchanged ordinary speech, and URLs/email/code. Added controller retry/Android-bypass regression coverage.
   Full Gradle build and Android unit execution blocked locally at the wrapper download; phone checks pending.
+
+Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.

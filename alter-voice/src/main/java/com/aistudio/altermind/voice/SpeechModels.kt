@@ -54,7 +54,11 @@ fun speechChoices(catalog: ModelCatalog): List<SpeechChoice> {
         catalog.models.filter { it.family == "Needle" }.map { SpeechChoice(it.id, it.displayName, it.description, listOf(it)) }
     } else emptyList()
     // When settings must select an installed model, retain the previous choices’ priority.
-    return standalone + moonshine + needle + unified
+    val basic = if (Build.VERSION.SDK_INT >= 31) listOf(
+        SpeechChoice("mlkit-basic-hi", "ML Kit Basic · Hindi (beta)", "System-managed", emptyList()),
+        SpeechChoice("mlkit-basic-en", "ML Kit Basic · English", "System-managed", emptyList())
+    ) else emptyList()
+    return standalone + moonshine + needle + unified + basic
 }
 
 /** Downloaded ASR beside the brain, plus an explicit live-device selector. No cloud/Gemma speech fallback. */
@@ -101,7 +105,7 @@ class SpeechModels(private val context: Context) : DictationSpeech {
             }
             val choice = speechChoices(catalog).single { it.id == id }
             require(choice.installed(store)) { "Download the speech model first." }
-            closeLocked(); load(choice)
+            closeLocked(); load(choice, allowDownload = true)
             prefs.edit().putString("speech_model", id).putBoolean("device_speech", false).commit()
         }
         }
@@ -115,13 +119,15 @@ class SpeechModels(private val context: Context) : DictationSpeech {
         }
     }
     private suspend fun load(choice: SpeechChoice = speechChoices(catalog).find { it.id == selected }
-        ?: error("Retrying a recording needs a downloaded speech model. Device recognition supports live dictation only.")) {
+        ?: error("Retrying a recording needs a downloaded speech model. Device recognition supports live dictation only."), allowDownload: Boolean = false) {
         require(choice.installed(store)) { "The selected speech model is missing. Download it again in Voice settings." }
         if (loaded == choice.id) { moonshine?.setKeyterms(keyterms()); return }
         closeDecoderLocked()
         choice.files.forEach { store.verify(it) }
         try {
-        if (choice.id == UNIFIED_MODEL) {
+        if (choice.id.startsWith("mlkit-basic-")) {
+            streaming = MlKitSpeech.open(choice.id.endsWith("-hi"), allowDownload)
+        } else if (choice.id == UNIFIED_MODEL) {
             streaming = SherpaParakeetEngine(choice.files.associate { it.filename to store.file(it) })
         } else if (choice.files.singleOrNull()?.family == "Needle") {
             streaming = NeedleEngine(store.file(choice.files.single()), hindi = choice.id == AKSHAR_MODEL)
