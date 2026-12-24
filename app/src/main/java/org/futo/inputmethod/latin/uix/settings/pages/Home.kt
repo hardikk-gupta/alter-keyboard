@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +24,8 @@ import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.futo.inputmethod.latin.uix.settings.SettingsIcons
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -61,7 +64,7 @@ val HomeVoiceSettings = listOf(
             style = NavigationItemStyle.HomePrimary,
             subtitle = status.summary(),
             navigate = { navController!!.navigate(org.futo.inputmethod.latin.uix.actions.AlterVoiceNavPath) },
-            icon = painterResource(R.drawable.mic_fill)
+            icon = rememberVectorPainter(SettingsIcons.Mic)
         )
     },
 )
@@ -172,8 +175,7 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
                 .fillMaxWidth()
                 .verticalScroll(scrollState)
         ) {
-            Spacer(modifier = Modifier.height(24.dp))
-            Row(Modifier.padding(16.dp)) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 66.dp).padding(horizontal = 16.dp), verticalAlignment = CenterVertically) {
                 Text(stringResource(R.string.english_ime_settings), style = org.futo.inputmethod.latin.uix.settings.AlterType.PageHeading, modifier = Modifier
                     .align(CenterVertically)
                     .weight(1.0f))
@@ -183,7 +185,7 @@ fun HomeScreen(navController: NavHostController = rememberNavController()) {
                 IconButton(onClick = {
                     navController.navigate("search")
                 }) {
-                    Icon(Icons.Default.Search, contentDescription = stringResource(
+                    Icon(SettingsIcons.Search, modifier = Modifier.size(42.dp).background(MaterialTheme.colorScheme.surfaceContainer, CircleShape).padding(9.dp), contentDescription = stringResource(
                         R.string.settings_search_menu_title
                     ))
                 }

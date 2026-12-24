@@ -190,7 +190,7 @@ suspend fun polishTranscript(raw: String, rewrite: suspend (String) -> String): 
     return try {
         val chunks = transcriptChunks(resolved)
         val pieces = mutableListOf<String>()
-        withTimeoutOrNull(8000) {
+        withTimeoutOrNull(2000) {
             for (chunk in chunks) {
                 currentCoroutineContext().ensureActive()
                 val edited = normalizeBrace(cleanupAnswer(rewrite(chunk)))

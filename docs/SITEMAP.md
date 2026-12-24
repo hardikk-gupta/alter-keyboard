@@ -15,9 +15,9 @@ Android launcher: ALTER Keyboard icon
     │   └── ALTER voice ...................... subtitle: "Ready · <model>" or the missing step
     │       ├── Speech ....................... allow microphone when needed
     │       │   ├── Oriserve Hinglish Apex ... Hindi + English in Roman letters
-    │       │   ├── Parakeet Unified (English), Akshar v4 / Shruti (Hindi on ARM64)
-    │       │   ├── Parakeet CTC / TDT ....... each: name, size/selection, download/delete
-    │       │   ├── Nemotron / Moonshine Medium
+    │       │   ├── ML Kit Basic (English / Hindi)
+    │       │   ├── Parakeet TDT ....... each: name, size/selection, download/delete
+    │       │   ├── Nemotron Q4
     │       │   ├── Android on-device ........ select when available
     │       │   └── Dictation language ....... Nemotron and Android only
     │       ├── Keyboard ..................... Start mode · End recording after silence
@@ -185,10 +185,7 @@ when inappropriate. This is visible correction memory, not model training, edito
 
 ## Current voice models
 
-Parakeet Unified (streaming English), Akshar v4 and Shruti (ARM64 Hindi/Hinglish),
-Oriserve Hinglish Apex (Roman Hinglish), Parakeet 110M CTC INT8 or TDT
-FP16 (English), Nemotron Q4 (multilingual), Moonshine Medium (English), or Android on-device recognition (Android
-12+ when available). Qwen3 1.7B INT8 is the only optional cleanup model and also cleans Hindi and Hinglish.
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
 Models download on demand with pinned size/hash checks. There is no external language detector or automatic
 engine switch. Apex writes Roman Hinglish itself. Nemotron keeps its original recognition and live preview,
 then writes Hindi in Roman letters in the final result. Downloaded recognizers format clear spoken decimals
@@ -206,8 +203,7 @@ change global sound volume. Phone acceptance is still required.
 
 See [current voice configuration](VOICE_MODELS.md) for upgrade behavior and validation limits.
 
-Streaming diagnostics: Moonshine uses checked native calls with one fresh stream and one final flush;
-foreground failures show a short error message as well as the pill icon. Nemotron retains native
+Foreground failures show a short error message as well as the pill icon. Nemotron retains native
 English/Hindi/Automatic choices and reports the native failure stage and reason. Both modes worked in
 host checks; device-specific failures and phone accuracy remain unverified. See [recognizer checks](STREAMING_RECOGNIZER_CHECKS.md).
 
@@ -218,5 +214,3 @@ The following are repository documents, not additional screens in the app:
 [HANDOFF.md](../HANDOFF.md) → [PLAN.md](../PLAN.md) → [CHANGES.md](../CHANGES.md).
 [Development setup](DEVELOPMENT.md) and the [complete Markdown inventory](MARKDOWN_INDEX.md) keep setup,
 validation and documentation ownership available to the next agent without relying on chat or temporary files.
-
-Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.

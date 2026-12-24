@@ -40,7 +40,7 @@ import com.aistudio.altermind.voice.R
 /** ALTER design tokens used by the voice surfaces (ui/theme/Color.kt in the ALTER app). */
 object AlterColors {
     val PitchBlack = Color(0xFF000000)
-    val SlateGrayCard = Color(0xFF18181B)
+    val SlateGrayCard = Color(0xFF191919)
     val RaisedSurface = Color(0xFF262626)
     val LightText = Color(0xFFECECEC)
     val MutedText = Color(0xFFA1A1AA)

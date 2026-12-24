@@ -61,20 +61,8 @@ fun SetupContainer(inner: @Composable () -> Unit) {
             )
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .align(Alignment.CenterVertically)
-                    .padding(32.dp)
-            ) {
-                Box(modifier = Modifier.align(Alignment.CenterVertically)) {
-                    inner()
-                }
-            }
+        AlterSettingsGroup {
+            Box(Modifier.fillMaxWidth().padding(16.dp)) { inner() }
         }
 
         Spacer(modifier = Modifier.weight(0.25f))
@@ -90,7 +78,7 @@ fun Step(fraction: Float, text: String) {
             this.text = AnnotatedString(text)
         }
     ) {
-        Text(text, style = Typography.SmallMl)
+        Text(text, style = AlterType.Meta)
         LinearProgressIndicator(progress = fraction, modifier = Modifier.fillMaxWidth(),
             color = MaterialTheme.colorScheme.tertiary)
     }
@@ -120,6 +108,7 @@ fun SetupEnableIME() {
                 modifier = Modifier.fillMaxWidth()
             )
             Button(
+                shape = SmoothCornerShape(12.dp),
                 onClick = launchImeOptions,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -161,6 +150,7 @@ fun SetupChangeDefaultIME(doublePackage: Boolean = true) {
             )
 
             Button(
+                shape = SmoothCornerShape(12.dp),
                 onClick = launchImeOptions,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -214,6 +204,7 @@ fun SetupDirectBootWarning() {
             )
 
             Button(
+                shape = SmoothCornerShape(12.dp),
                 onClick = {
                     context.openURI("https://docs.keyboard.futo.tech/improvements/nightly#risk-of-using-nightly-with-password-screen-lock-type")
                 },
@@ -224,6 +215,7 @@ fun SetupDirectBootWarning() {
             }
 
             Button(
+                shape = SmoothCornerShape(12.dp),
                 onClick = {
                     runBlocking { context.setSetting(DirectBootWarningDismissed, true) }
                 },

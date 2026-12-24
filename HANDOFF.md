@@ -152,3 +152,11 @@ The default skin uses neutral primary controls and outlined graphite settings gr
 Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.
 
 Published in [draft PR #41](https://github.com/hardikk-gupta/alter-keyboard/pull/41). The Kotlin app and library compiled locally and 73 voice unit tests passed. On-device ML Kit provisioning, draft replay and Q4/Q6 comparison still need a phone.
+
+## Keyboard settings and voice refresh
+
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
+
+Settings use the reference device typography, 24dp smooth panels, inset dividers and rounded navigation glyphs. Removed Q6, Unified, CTC, Akshar, Shruti and Moonshine from selection. The new cleanup editor requires a fresh download and opt-in. Phone measurements remain pending.
+
+The ARM64 debug build passed and 63 voice tests passed. Verified the full Qwen3 INT4 download against the pinned SHA-256 and checked the packaged catalog, native libraries, Markdown inventory and changed links. Physical-device appearance, cleanup quality and latency need phone testing.
