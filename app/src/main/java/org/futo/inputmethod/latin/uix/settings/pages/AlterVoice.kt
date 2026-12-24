@@ -23,7 +23,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ButtonDefaults
+import org.futo.inputmethod.latin.uix.settings.SmoothCornerShape
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -79,7 +80,10 @@ private fun ModelRow(
             subtitle = (if (inUse) stringResource(R.string.alter_model_in_use) + " · " else "") +
                 Formatter.formatShortFileSize(context, files.sumOf { it.downloadBytes }),
             onClick = if (installed) onUse else null) {
-            OutlinedButton(onClick = {
+            Button(shape = SmoothCornerShape(12.dp), colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .10f),
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ), onClick = {
                 when {
                     download is DownloadState.Running -> ModelDownloads.cancel(key)
                     !installed -> ModelDownloads.start(context, key, files)
@@ -228,7 +232,7 @@ fun AlterVoiceScreen(navController: NavHostController) {
                         onClick = { use(VoiceSettings.DEVICE_SPEECH_ID) })
                 }
             }
-            if (selected == VoiceSettings.DEVICE_SPEECH_ID || selected in setOf("nemotron-3.5-streaming-q4", "nemotron-3.5-streaming-q6")) {
+            if (selected == VoiceSettings.DEVICE_SPEECH_ID || selected == "nemotron-3.5-streaming-q4") {
                 val names = listOf(stringResource(R.string.alter_voice_language_auto),
                     stringResource(R.string.alter_voice_language_en_in), stringResource(R.string.alter_voice_language_hi_in))
                 DropDownPickerSettingItem(stringResource(R.string.alter_voice_language_title), VoiceSettings.LANGUAGES, language,
@@ -264,7 +268,10 @@ fun AlterVoiceScreen(navController: NavHostController) {
             androidx.compose.material3.OutlinedTextField(to, { to = it },
                 label = { Text(stringResource(R.string.alter_corrections_intended)) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-            OutlinedButton(onClick = {
+            Button(shape = SmoothCornerShape(12.dp), colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .10f),
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ), onClick = {
                 try { corrections.save(from.trim(), to.trim()); entries = corrections.read(); from = ""; to = ""; failure = null }
                 catch (e: Exception) { failure = e.message }
             }, enabled = com.aistudio.altermind.voice.validVoiceCorrection(from.trim(), to.trim()),
@@ -272,7 +279,10 @@ fun AlterVoiceScreen(navController: NavHostController) {
             failure?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(16.dp)) }
             entries.forEach { (heard, intended) ->
                 SettingItem(title = "$heard → $intended", subtitle = "", onClick = null) {
-                    OutlinedButton(onClick = {
+                    Button(shape = SmoothCornerShape(12.dp), colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .10f),
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ), onClick = {
                         try { corrections.delete(heard); entries = corrections.read(); failure = null }
                         catch (e: Exception) { failure = e.message }
                     }) { Text(stringResource(R.string.alter_model_delete)) }

@@ -33,8 +33,8 @@ normalization or formatting; this does not claim full support for every operatio
 
 ## Live cleanup
 
-The host currently turns live cleanup off (`VoicePack.LIVE_CLEANUP`): Qwen3 1.7B takes seconds per pass on a phone
-CPU and would compete with speech recognition, so cleanup runs once after recording. The mechanism stays available
+The host currently turns live cleanup off (`VoicePack.LIVE_CLEANUP`): running the editor during capture
+would compete with speech recognition, so cleanup runs once after recording. The mechanism stays available
 and tested. When enabled, cleanup runs during recording after a 1.2-second ASR update debounce. Each provisional edit sees the
 current whole transcript (up to 4,000 characters), so later words can revise earlier wording; obsolete work is
 cancelled, no PCM is dropped, and no text is inserted during recording. Finalization reuses a cleaned snapshot
@@ -45,7 +45,7 @@ insertion/discard; older drafts remain readable. Explicit Pause/hide cancels cap
 The validator checks editor output against the Backtrack-corrected text, rejects any added "and/or/aur/ya"
 (which would turn a correction into a list) and still rejects unrelated dates/numbers and negation changes.
 This is not general semantic deletion permission. Unsafe edits fall back to the corrected source text.
-Qwen3 1.7B INT8 is the host's only optional cleanup engine (it replaced LFM2.5 350M).
+Qwen3 0.6B INT4 is the host's only optional cleanup engine (it replaced LFM2.5 350M).
 Future app context/memory/tool access is not granted by dictated text.
 
 ## Speech runtime boundary
@@ -56,7 +56,7 @@ in the host's `alter-voice` module. This shared module receives text, not microp
 select, train or change ASR models. Native streaming snapshots feed the debounced cleanup flow; final
 insertion still requires a successful final ASR result and validation.
 
-Cleanup is opt-in and uses only Qwen3 1.7B. It runs for every dictation language, including Hindi; short/simple
+Cleanup is opt-in and uses only Qwen3 0.6B. It runs for every dictation language, including Hindi; short/simple
 phrases skip inference. Apex writes Roman Hinglish itself; Nemotron's automatic mode can produce mixed script.
 The host keeps raw recognition in its native script. ALTER Keyboard formats finalized Nemotron Hindi as Roman
 letters and downloaded-engine decimals as digits after this shared agent returns. No IndicConformer routing,

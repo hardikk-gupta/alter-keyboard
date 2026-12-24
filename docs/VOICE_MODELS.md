@@ -4,19 +4,13 @@ Settings → ALTER voice offers:
 
 | Speech model | Language | Download |
 | --- | --- | --- |
-| Parakeet Unified 0.6B INT8, 560 ms profile | Streaming English with punctuation | ~663 MB |
-| AksharSTT v4 | Hindi/Hinglish, mixed Devanagari and Latin, ARM64 | ~29.5 MB |
-| Shruti | Hindi/Hinglish, mixed Devanagari and Latin, ARM64 | ~29.5 MB |
 | Oriserve Hinglish Apex | Hindi + English, Roman letters ("kya tum free ho") | ~874 MB |
-| Parakeet CTC INT8 | English | ~104 MB |
 | Parakeet TDT FP16 | English | ~229 MB |
 | ML Kit Basic | English (US) or Hindi (beta), Android 12+ with available system service | System-managed |
-| Nemotron Q6_K | Multilingual, experimental | ~621 MB |
 | Nemotron Q4 | Multilingual; Roman Hindi in final output | ~496 MB |
-| Moonshine Medium | English | ~269 MB |
 | Android on-device recognition | Installed system languages | No app model download; Android 12+ and provider required |
 
-Qwen3 1.7B INT8 (~1.75 GB) is the only optional dictation cleanup editor, for English, Hindi and Hinglish; it
+Qwen3 0.6B INT4 (~345 MB) is the only optional dictation cleanup editor, for English, Hindi and Hinglish; it
 replaced LFM2.5 350M, whose languages do not include Hindi. The existing conservative instructions, validation and
 timeout fallback remain, and the old rule that skipped cleanup for Hindi is removed. Short/simple dictation skips
 model cleanup.
@@ -33,7 +27,7 @@ Android's built-in recognition follows the existing path.
 The small Whisper/Oriserve Swift variants, Moonshine Tiny/Small, Handy, IndicConformer, Whisper LID and IndicXlit
 stay removed (their Hindi was not good enough). ICU4J/full ONNX Java dependencies stay removed. The Handy JNI
 library is excluded from packaging; its archived native sources and license notices remain in the repository.
-Moonshine retains its own original reduced ONNX runtime; Parakeet retains its separately linked sherpa runtime.
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
 PR #31 updates Nemotron JNI failure reporting without changing decoder weights, architectures or language mapping.
 
 ## Oriserve Hinglish Apex and its speed settings
@@ -95,7 +89,7 @@ The cloud environment lacks the shared signing key, so signed APK/install accept
 as a merged build or a confirmed device fix.
 
 
-## November 25 streaming models and validation
+## Historical streaming experiments (retired)
 
 For fast English decoding, choose Parakeet CTC INT8. **Parakeet Unified · English** offers native streaming. On ARM64, choose **Akshar v4 · Hindi / Hinglish** for mixed script. Shruti is an alternative on the same runtime. Apex remains the Roman Hinglish choice. Existing selections and saved recording identities survive the update.
 

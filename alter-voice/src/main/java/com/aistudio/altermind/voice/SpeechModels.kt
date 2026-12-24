@@ -42,23 +42,13 @@ data class SpeechChoice(val id: String, val name: String, val description: Strin
     fun installed(store: ModelStore) = files.all(store::installed)
 }
 fun speechChoices(catalog: ModelCatalog): List<SpeechChoice> {
-    val standalone = catalog.models.filter { it.modelType == ModelType.SPEECH && it.family in setOf("Whisper", "Nemotron", "ParakeetCTC", "ParakeetTDT") }
+    val standalone = catalog.models.filter { it.modelType == ModelType.SPEECH && it.family in setOf("Whisper", "Nemotron", "ParakeetTDT") }
         .map { SpeechChoice(it.id, it.displayName, it.description, listOf(it)) }
-    val files = catalog.models.filter { it.family == "Moonshine" && "MOONSHINE_MEDIUM_STREAMING" in it.capabilities }
-    val moonshine = if (files.isEmpty()) emptyList() else listOf(SpeechChoice("moonshine-en-medium",
-        "Moonshine Medium", "English", files))
-    val unifiedFiles = catalog.models.filter { it.family == "ParakeetUnified" }
-    val unified = if (unifiedFiles.isEmpty()) emptyList() else listOf(
-        SpeechChoice(UNIFIED_MODEL, "Parakeet Unified · English", "Streaming English", unifiedFiles))
-    val needle = if (Build.SUPPORTED_ABIS?.firstOrNull() == "arm64-v8a") {
-        catalog.models.filter { it.family == "Needle" }.map { SpeechChoice(it.id, it.displayName, it.description, listOf(it)) }
-    } else emptyList()
-    // When settings must select an installed model, retain the previous choices’ priority.
     val basic = if (Build.VERSION.SDK_INT >= 31) listOf(
         SpeechChoice("mlkit-basic-hi", "ML Kit Basic · Hindi (beta)", "System-managed", emptyList()),
         SpeechChoice("mlkit-basic-en", "ML Kit Basic · English", "System-managed", emptyList())
     ) else emptyList()
-    return standalone + moonshine + needle + unified + basic
+    return basic + standalone
 }
 
 /** Downloaded ASR beside the brain, plus an explicit live-device selector. No cloud/Gemma speech fallback. */
@@ -70,9 +60,7 @@ class SpeechModels(private val context: Context) : DictationSpeech {
     @Volatile private var whisper = 0L
     @Volatile private var nemotron = 0L
     @Volatile private var parakeetTdt = 0L
-    private var parakeet: ParakeetSpeech? = null
     private var streaming: StreamingSpeech? = null
-    private var moonshine: MoonshineSpeech? = null
     private var loaded: String? = null
     @Volatile private var activeOwner: Any? = null
     fun clearSelection() { prefs.edit().remove("speech_model").apply() }
@@ -121,22 +109,15 @@ class SpeechModels(private val context: Context) : DictationSpeech {
     private suspend fun load(choice: SpeechChoice = speechChoices(catalog).find { it.id == selected }
         ?: error("Retrying a recording needs a downloaded speech model. Device recognition supports live dictation only."), allowDownload: Boolean = false) {
         require(choice.installed(store)) { "The selected speech model is missing. Download it again in Voice settings." }
-        if (loaded == choice.id) { moonshine?.setKeyterms(keyterms()); return }
+        if (loaded == choice.id) return
         closeDecoderLocked()
         choice.files.forEach { store.verify(it) }
         try {
         if (choice.id.startsWith("mlkit-basic-")) {
             streaming = MlKitSpeech.open(choice.id.endsWith("-hi"), allowDownload)
-        } else if (choice.id == UNIFIED_MODEL) {
-            streaming = SherpaParakeetEngine(choice.files.associate { it.filename to store.file(it) })
-        } else if (choice.files.singleOrNull()?.family == "Needle") {
-            streaming = NeedleEngine(store.file(choice.files.single()), hindi = choice.id == AKSHAR_MODEL)
         } else if (choice.files.singleOrNull()?.family == "ParakeetTDT") {
             parakeetTdt = ParakeetTdtNative.load(store.file(choice.files.single()).absolutePath)
             check(parakeetTdt != 0L) { "Parakeet TDT could not load this verified model on your device." }
-        } else if (choice.files.singleOrNull()?.family == "ParakeetCTC") {
-            parakeet = ParakeetSpeech.open(store.file(choice.files.single()),
-                File(context.noBackupFilesDir, "speech-parakeet/${choice.files.single().version}"))
         } else if (choice.files.singleOrNull()?.family == "Whisper") {
             whisper = WhisperNative.load(store.file(choice.files.single()).absolutePath)
             check(whisper != 0L) { "Whisper could not open this verified model on your device." }
@@ -144,22 +125,11 @@ class SpeechModels(private val context: Context) : DictationSpeech {
             require(Build.VERSION.SDK_INT >= 26) { "Nemotron requires Android 8 or later." }
             nemotron = NemotronNative.load(store.file(choice.files.single()).absolutePath)
             check(nemotron != 0L) { "Nemotron could not load this verified model on your device." }
-        } else {
-            // Android may deny hard links even within private storage. Copy verified components.
-            val directory = File(context.noBackupFilesDir, "speech-moonshine/${choice.id}/${choice.files.first().version}").apply { mkdirs() }
-            choice.files.forEach { spec ->
-                copySpeechComponent(store, spec, File(directory, spec.filename))
-            }
-            val candidate = MoonshineSpeech.open(directory.absolutePath)
-            try { candidate.setKeyterms(keyterms()); moonshine = candidate }
-            catch (e: Throwable) { candidate.close(); throw e }
-        }
+        } else error("Unsupported speech model.")
         loaded = choice.id
         } catch (e: OutOfMemoryError) { closeLocked(); throw IllegalStateException("Not enough RAM for this speech model. Try Android on-device recognition or another downloaded model.", e) }
         catch (e: LinkageError) { throw IllegalStateException("The speech runtime cannot start on this device.", e) }
     }
-    private fun keyterms(): List<String> = prefs.getString("voice_keyterms", "ALTER\nBRACE").orEmpty()
-        .split(',', '\n').map { it.trim().take(60) }.filter { it.isNotBlank() }.distinct().take(32)
     override suspend fun transcribe(audio: FloatArray, owner: Any): String = withContext(Dispatchers.IO) {
         require(audio.isNotEmpty() && audio.size.toLong() <= MAX_DICTATION_SECONDS * 16000L) { "Use audio clips up to 15 minutes." }
         if (!hasAudibleSpeech(audio)) return@withContext "[NO_SPEECH_DETECTED]"
@@ -205,12 +175,11 @@ class SpeechModels(private val context: Context) : DictationSpeech {
                 minOf(2, Runtime.getRuntime().availableProcessors()).coerceAtLeast(1))) {
                 "Parakeet TDT transcription failed. Your recording is saved."
             }.decodeToString()
-        } else if (parakeet != null) parakeet!!.decode(audio)
-        else if (whisper != 0L) {
+        } else if (whisper != 0L) {
             WhisperNative.prepare(whisper)
             requireNotNull(WhisperNative.transcribe(whisper, audio, whisperDecodeLanguage(loaded, prefs.getString("voice_language", "auto")),
                 minOf(4, Runtime.getRuntime().availableProcessors()).coerceAtLeast(1))) { "Whisper transcription failed. Your recording is saved." }
-        } else moonshine!!.decode(audio)
+        } else error("Speech model unavailable.")
         currentCoroutineContext().ensureActive()
         return cleanDictation(raw)
     }
@@ -228,10 +197,7 @@ class SpeechModels(private val context: Context) : DictationSpeech {
                 try { streamNemotron(read, update); return@withLock true }
                 finally { activeOwner = null }
             }
-            val engine = moonshine ?: return@withLock false
-            activeOwner = owner
-            try { engine.stream(read, update); true }
-            finally { activeOwner = null }
+            false
         }
     }
     private suspend fun streamNemotron(read: suspend () -> FloatArray?, update: (String) -> Unit) {
@@ -257,8 +223,7 @@ class SpeechModels(private val context: Context) : DictationSpeech {
         if (whisper != 0L) { WhisperNative.close(whisper); whisper = 0L }
         if (nemotron != 0L) { NemotronNative.close(nemotron); nemotron = 0L }
         if (parakeetTdt != 0L) { NemotronNative.close(parakeetTdt); parakeetTdt = 0L }
-        parakeet?.close(); parakeet = null
-        moonshine?.close(); moonshine = null; loaded = null
+        loaded = null
     }
     companion object {
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -271,25 +236,6 @@ class SpeechModels(private val context: Context) : DictationSpeech {
 internal const val MAX_DICTATION_SECONDS = 15 * 60
 
 internal fun hasAudibleSpeech(audio: FloatArray): Boolean = audio.count { kotlin.math.abs(it) > .001f } >= minOf(800, audio.size / 8).coerceAtLeast(1)
-/** Copy into the native runtime's canonical directory without changing access permissions. */
-internal suspend fun copySpeechComponent(store: ModelStore, spec: ModelSpec, target: File) {
-    val partial = File(target.parentFile, target.name + ".part")
-    try {
-        check(target.parentFile!!.isDirectory || target.parentFile!!.mkdirs()) { "Could not prepare private speech storage." }
-        store.file(spec).inputStream().use { input -> partial.outputStream().use { output ->
-            val buffer = ByteArray(256 * 1024)
-            while (true) {
-                currentCoroutineContext().ensureActive()
-                val count = input.read(buffer)
-                if (count < 0) break
-                output.write(buffer, 0, count)
-            }
-        } }
-        store.verify(spec, partial)
-        currentCoroutineContext().ensureActive()
-        check(partial.renameTo(target)) { "Could not install private speech component." }
-    } finally { partial.delete() }
-}
 internal fun wavSamples(wav: ByteArray): FloatArray {
     require(wav.size >= 44 && String(wav, 0, 4) == "RIFF" && String(wav, 36, 4) == "data") { "Expected decoded mono PCM16 WAV." }
     val shorts = java.nio.ByteBuffer.wrap(wav, 44, wav.size - 44).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer()

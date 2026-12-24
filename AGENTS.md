@@ -96,9 +96,7 @@ never depends on the ALTER app being installed. Read `HANDOFF.md`, `PLAN.md`, `A
   keep every PCM sample on retry, and never describe its 320 ms model profile as measured phone latency.
   Keep the recognizer's native script in live text and the raw draft. Romanize only completed Nemotron Hindi
   locally after cleanup. Phone speed remains unverified.
-- Parakeet 110M uses the pinned sherpa-onnx static-ORT JAR/JNI pair; refresh them together with
-  `scripts/import_sherpa_runtime.py`. Preserve archive and component hashes, whitelist extraction,
-  and bounded-window cancellation checks. English-only; previews are not native streaming.
+- Parakeet TDT uses the native offline decoder.
 - Android on-device recognition only on API 31+, never a cloud fallback.
 - No recovery cards: interrupted recording/processing returns as a paused pill. Keep one private temporary draft
   in `noBackupFilesDir/dictation-draft`; delete it only after accepted text insertion or explicit discard.
@@ -132,12 +130,11 @@ is kept. Do not rely on older releases existing.
 
 ## Retained voice models
 
-- Offer Akshar v4 and Shruti on ARM64, Oriserve Hinglish Apex, Parakeet Unified, Parakeet CTC/TDT, Nemotron, Moonshine Medium and Android on-device
-  recognition. Qwen3 1.7B INT8 is the only optional editor (it also cleans Hindi); ignore retired cleanup preferences.
+- Offer ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Qwen3 0.6B INT4 is the only optional editor (it also cleans Hindi); ignore retired cleanup preferences.
 - Do not restore external language routing, Hindi helper assets, IndicXlit or ICU4J. Only the lightweight
   Nemotron final-text step changes script; the other recognizers retain their scripts. Format clear spoken
   decimals after cleanup for downloaded recognizers only. Android system recognition is unchanged.
-  Parakeet/Moonshine remain English-only.
+  Parakeet TDT remains English-only.
 - Apex decodes with the Hindi language token, greedy, flash attention, no temperature fallback and the full 30 s
   encoder window (shorter windows make it loop). Rebuild the whisper bridge only with
   `scripts/build_whisper_native.sh`, which produces the baseline, dotprod and i8mm arm64 libraries together.

@@ -119,11 +119,11 @@ fun ScreenTitle(title: String, showBack: Boolean = false, navController: NavHost
         Modifier.fillMaxWidth()
     }
     // ALTER Keyboard: ALTER's page heading, one back icon immediately left of a 26sp semibold title.
-    Row(modifier = rowModifier) {
+    Row(modifier = rowModifier.heightIn(min = 66.dp)) {
         Spacer(modifier = Modifier.width(16.dp))
 
         if(showBack) {
-            Icon(com.aistudio.altermind.voice.ui.LucidePill.ArrowLeft, contentDescription = null, modifier = Modifier.align(CenterVertically).size(24.dp))
+            Icon(SettingsIcons.ArrowLeft, contentDescription = null, modifier = Modifier.align(CenterVertically).size(24.dp))
             Spacer(modifier = Modifier.width(12.dp))
         }
         Text(title, style = AlterType.PageHeading, modifier = Modifier
@@ -235,7 +235,7 @@ fun SettingItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(0.dp, if(compact) { 48.dp } else { 68.dp })
+            .defaultMinSize(0.dp, if (compact && subtitle == null) 48.dp else 64.dp)
             .let {
                 if(onClick != null && onSubmenuNavigate == null) {
                     it.clickable(enabled = !disabled, onClick = {
@@ -256,10 +256,10 @@ fun SettingItem(
             .height(intrinsicSize = IntrinsicSize.Min),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(Modifier.weight(1.0f).fillMaxHeight().padding(0.dp, 4.dp)) {
+        Row(Modifier.weight(1.0f).fillMaxHeight().padding(vertical = if (compact && subtitle == null) 8.dp else 12.dp)) {
             Spacer(Modifier.width(16.dp))
             if (icon != null) {
-                Box(Modifier.width(48.dp).align(Alignment.CenterVertically), contentAlignment = Alignment.Center) { icon() }
+                Box(Modifier.width(22.dp).align(Alignment.CenterVertically), contentAlignment = Alignment.Center) { icon() }
                 Spacer(Modifier.width(12.dp))
             }
 
@@ -327,6 +327,10 @@ fun SettingItem(
             Spacer(Modifier.width(4.dp))
         }
     }
+    androidx.compose.material3.HorizontalDivider(
+        Modifier.padding(start = if (icon == null) 16.dp else 50.dp, end = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .6f)
+    )
 }
 
 @Composable
@@ -668,15 +672,14 @@ fun NavigationItem(title: String, style: NavigationItemStyle, navigate: () -> Un
         subtitle = subtitle,
         onClick = navigate,
         compact = compact,
-        // ALTER Keyboard: ALTER's 36dp tinted icon tile instead of FUTO's coloured circles.
-        icon = icon?.let { { AlterIconTile(it) } }
+        icon = icon?.let { { AlterRowIcon(it) } }
     ) {
         when(style) {
             NavigationItemStyle.Misc,
             NavigationItemStyle.HomePrimary,
             NavigationItemStyle.HomeSecondary,
-            NavigationItemStyle.HomeTertiary -> Icon(com.aistudio.altermind.voice.ui.LucidePill.ChevronRight, contentDescription = null,
-                modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            NavigationItemStyle.HomeTertiary -> Icon(SettingsIcons.ChevronRight, contentDescription = null,
+                modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             NavigationItemStyle.Mail -> Icon(Icons.Default.Send, contentDescription = null)
             NavigationItemStyle.ExternalLink -> Icon(painterResource(R.drawable.external_link), contentDescription = null)
             else -> {}

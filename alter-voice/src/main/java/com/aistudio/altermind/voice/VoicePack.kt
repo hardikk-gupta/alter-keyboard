@@ -3,16 +3,13 @@ package com.aistudio.altermind.voice
 import android.content.Context
 
 /**
- * ALTER's voice pack inside the keyboard: deterministic formatting and Backtrack corrections always, the Qwen3 1.7B
+ * ALTER's voice pack inside the keyboard: deterministic formatting and Backtrack corrections always, the Qwen3 0.6B
  * editor when enabled and installed.
  */
 object VoicePack {
-    const val CLEANUP_MODEL = "qwen3-1.7b-cleanup"
-    internal const val ENABLED = "dictation_cleanup"
-    /**
-     * Provisional cleanup while recording reloads the editor on every pause. Qwen3 1.7B takes seconds per pass on a
-     * phone CPU and would compete with speech recognition, so cleanup runs once after recording instead.
-     */
+    const val CLEANUP_MODEL = "qwen3-0.6b-cleanup"
+    internal const val ENABLED = "dictation_cleanup_06b"
+    // Keep model work off the recording path.
     internal const val LIVE_CLEANUP = false
 
     private var engine: CleanupEngine? = null

@@ -97,3 +97,14 @@ Validate with JVM fixtures for mixed scripts, name/number forms, ordinary speech
 
 ## Experimental speech comparison
 Retain Q4, pin Q6 from the same upstream revision and expose explicit Hindi and English ML Kit Basic choices on Android 12+. Reuse keyboard PCM for streaming and draft replay. Validate compilation and voice tests, then compare identical recordings on the phone.
+
+## Keyboard settings and voice refresh
+Port the reference settings typography, panel geometry, rows and controls from 3b2329c. Retire six recognizers and their APK runtimes, preserve TDT and old draft recovery, and pin smaller Qwen3 CPU cleanup. Check catalog, migrations, voice suite and ARM64 APK.
+
+## Keyboard settings and voice refresh
+
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
+
+Settings use the reference device typography, 24dp smooth panels, inset dividers and rounded navigation glyphs. Removed Q6, Unified, CTC, Akshar, Shruti and Moonshine from selection. The new cleanup editor requires a fresh download and opt-in. Phone measurements remain pending.
+
+The ARM64 debug build passed and 63 voice tests passed. Verified the full Qwen3 INT4 download against the pinned SHA-256 and checked the packaged catalog, native libraries, Markdown inventory and changed links. Physical-device appearance, cleanup quality and latency need phone testing.

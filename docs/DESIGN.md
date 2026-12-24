@@ -21,11 +21,10 @@ The app's own screens follow the ALTER app's settings design (DESIGN_SYSTEM.md i
 redesign, pass 1"), whatever keyboard theme is picked: `UixThemeAuto` always applies the ALTER colours, and
 `uix/settings/AlterStyle.kt` holds the shared pieces.
 
-- Page heading 26/34sp semibold, one Lucide arrow-left back icon immediately left of it.
-- Each menu's settings sit in one grouped section: an optional 12sp label above one outlined 16dp graphite
+- Page heading 26/34sp semibold, one Hugeicons arrow-left back icon immediately left of it.
+- Each menu's settings sit in one grouped section: an optional 12sp label above one smooth 24dp graphite
   surface with 16dp page gutters.
-- Rows: 16/24sp title, concise 12/18sp secondary line; navigation rows lead with a 36dp tile (6% foreground fill,
-  10dp corners, 20dp icon) and end with a Lucide chevron-right.
+- Rows: 16/24sp title, concise 12/18sp secondary line; navigation rows lead with a 22dp icon, 12dp gap and 18dp chevron. Rows start at 64dp with 16dp side and 12dp vertical padding. Sections have 24dp separation.
 - Rows without icons use 16dp inner leading padding and reserve no icon column. Model rows show
   name, size/selection and one download/delete action; supporting text appears only for progress/errors.
 - Tips: a neutral RaisedSurface note with 16dp corners and 14sp muted text; warnings keep the error colours.
@@ -139,10 +138,7 @@ when inappropriate. This is visible correction memory, not model training, edito
 
 ## Current voice models
 
-Parakeet Unified (streaming English), Akshar v4 and Shruti (ARM64 Hindi/Hinglish),
-Oriserve Hinglish Apex (Roman Hinglish), Parakeet 110M CTC INT8 or TDT
-FP16 (English), Nemotron Q4 (multilingual), Moonshine Medium (English), or Android on-device recognition (Android
-12+ when available). Qwen3 1.7B INT8 is the only optional cleanup model and also cleans Hindi and Hinglish.
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
 Models download on demand with pinned size/hash checks. There is no external language detector or automatic
 engine switch. Apex writes Roman Hinglish itself. Nemotron keeps its original recognition and live preview,
 then writes Hindi in Roman letters in the final result. Downloaded recognizers format clear spoken decimals
@@ -160,8 +156,7 @@ change global sound volume. Phone acceptance is still required.
 
 See [current voice configuration](VOICE_MODELS.md) for upgrade behavior and validation limits.
 
-Streaming diagnostics: Moonshine uses checked native calls with one fresh stream and one final flush;
-foreground failures show a short error message as well as the pill icon. Nemotron retains native
+Foreground failures show a short error message as well as the pill icon. Nemotron retains native
 English/Hindi/Automatic choices and reports the native failure stage and reason. Both modes worked in
 host checks; device-specific failures and phone accuracy remain unverified. See [recognizer checks](STREAMING_RECOGNIZER_CHECKS.md).
 

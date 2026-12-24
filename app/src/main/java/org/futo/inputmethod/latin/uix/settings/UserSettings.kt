@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import org.futo.inputmethod.latin.R
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import org.futo.inputmethod.latin.uix.LocalNavController
@@ -45,7 +47,15 @@ fun userSettingNavigationItem(
         NavigationItem(
             title = stringResource(title),
             style = style,
-            icon = icon?.let { painterResource(it) },
+            icon = when (icon) {
+                R.drawable.globe -> rememberVectorPainter(SettingsIcons.Globe)
+                R.drawable.keyboard -> rememberVectorPainter(SettingsIcons.Keyboard)
+                R.drawable.themes -> rememberVectorPainter(SettingsIcons.Palette)
+                R.drawable.help_circle -> rememberVectorPainter(SettingsIcons.Info)
+                R.drawable.smile -> rememberVectorPainter(SettingsIcons.Grid)
+                R.drawable.text_prediction -> rememberVectorPainter(SettingsIcons.Type)
+                else -> icon?.let { painterResource(it) }
+            },
             subtitle = subtitle?.let { stringResource(it) },
             navigate = {
                 if(navigateTo != null) navController!!.navigate(navigateTo)

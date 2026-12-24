@@ -119,5 +119,7 @@ fun ThemeOption?.ensureAvailable(context: Context): ThemeOption? {
 fun UixThemeAuto(content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colors = remember { org.futo.inputmethod.latin.uix.theme.presets.AlterTheme.obtainColors(context) }
-    UixThemeWrapper(colorScheme = colors, content)
+    UixThemeWrapper(colorScheme = colors) {
+        MaterialTheme(typography = SettingsTypography, content = content)
+    }
 }

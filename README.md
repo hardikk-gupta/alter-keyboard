@@ -21,7 +21,7 @@ assuming that branch-only streaming changes have merged or have fixed a phone is
 2. Open the file and allow installing from your browser when Android asks.
 3. Settings → System → Keyboard → On-screen keyboard → turn on **ALTER Keyboard**, then pick it in any text field.
 4. For voice: open ALTER Keyboard's settings → **ALTER voice** → allow the microphone and download a speech model
-   (Parakeet Unified for English or Akshar v4 for Hindi/Hinglish on ARM64), or select Android
+   (Parakeet TDT for English or Apex for Roman Hinglish), or select ML Kit Basic or Android
    on-device recognition when available.
 
 Updates install over the previous build only when both are signed with the same key. Until the repository secret
@@ -56,9 +56,7 @@ emoji, text editing, number row, many languages and layouts, themes and resizing
 - Backtrack: spoken corrections keep what you meant. "Friday actually Monday" → Monday, "coffee at 2 actually 3" → 3,
   "kal nahi nahi parso" → parso, "meeting for Monday, Tuesday" → Tuesday, "…scratch that…" drops the clause before it.
   Instant, with or without cleanup. Rules and limits: [docs/BACKTRACK.md](docs/BACKTRACK.md).
-- Speech models: Parakeet Unified for streaming English, Akshar v4 and Shruti for Hindi/Hinglish on ARM64, Oriserve Hinglish Apex (Hindi + English in Roman letters), Parakeet 110M CTC INT8, Parakeet 110M
-  TDT FP16, Nemotron Q4, Moonshine Medium, or Android on-device recognition (Android 12+). Optional cleanup uses
-  only Qwen3 1.7B, which also cleans Hindi and Hinglish.
+- The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
   Models download into private storage with exact size and SHA-256 checks; nothing is sent to the cloud.
 
 
@@ -191,10 +189,7 @@ when inappropriate. This is visible correction memory, not model training, edito
 
 ## Current voice models
 
-Parakeet Unified (streaming English), Akshar v4 and Shruti (ARM64 Hindi/Hinglish),
-Oriserve Hinglish Apex (Roman Hinglish), Parakeet 110M CTC INT8 or TDT
-FP16 (English), Nemotron Q4 (multilingual), Moonshine Medium (English), or Android on-device recognition (Android
-12+ when available). Qwen3 1.7B INT8 is the only optional cleanup model and also cleans Hindi and Hinglish.
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
 Models download on demand with pinned size/hash checks. There is no external language detector or automatic
 engine switch. Apex writes Roman Hinglish itself. Nemotron keeps its original recognition and live preview,
 then writes Hindi in Roman letters in the final result. Downloaded recognizers format clear spoken decimals
@@ -212,9 +207,6 @@ change global sound volume. Phone acceptance is still required.
 
 See [current voice configuration](docs/VOICE_MODELS.md) for upgrade behavior and validation limits.
 
-Streaming diagnostics: Moonshine uses checked native calls with one fresh stream and one final flush;
-foreground failures show a short error message as well as the pill icon. Nemotron retains native
+Foreground failures show a short error message as well as the pill icon. Nemotron retains native
 English/Hindi/Automatic choices and reports the native failure stage and reason. Both modes worked in
 host checks; device-specific failures and phone accuracy remain unverified. See [recognizer checks](docs/STREAMING_RECOGNIZER_CHECKS.md).
-
-Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.

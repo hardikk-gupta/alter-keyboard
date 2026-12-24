@@ -18,8 +18,8 @@ non-commercial use, shared only for free. The original AOSP code remains under A
 - **Kotlin:** the project builds with Kotlin 2.4.0 (was 2.1.0), required by LiteRT-LM 0.18. One type annotation in
   `BuggyBaseInputConnection.kt` was adjusted for the newer compiler.
 - **Voice input:** FUTO's built-in Whisper voice input is replaced by ALTER's voice pack in the new `alter-voice/`
-  module (Akshar, Shruti, Oriserve Hinglish Apex, Parakeet Unified and 110M, Nemotron, Moonshine Medium, Android on-device recognition,
-  and optional Qwen3 1.7B cleanup).
+  module (ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16,
+  and optional Qwen3 0.6B cleanup).
   FUTO's bundled 43 MB Whisper model is left out of the APK. The option to use another installed voice keyboard is kept.
   The `voiceinput-shared` module is still built because other FUTO code depends on it.
 - **Pill mode:** a minimized 56 dp bar with ALTER's mic pill, a keyboard button and FUTO's input-method globe, plus a
@@ -95,8 +95,8 @@ Each keeps its own license under [`licenses/`](licenses):
 | whisper.cpp 1.9.5 (CPU subset, `alter-voice/src/main/cpp/whisper`) | MIT |
 | Moonshine Voice 0.1.5 and Moonshine models | MIT |
 | LiteRT-LM 0.18.0 | Apache 2.0 |
-| LFM2.5 350M INT8 cleanup model (retired; replaced by Qwen3 1.7B) | LFM Open License v1.0 |
-| Qwen3 1.7B INT8 LiteRT-LM cleanup model (downloaded on demand, never bundled) | Apache-2.0 |
+| LFM2.5 350M INT8 cleanup model (retired; replaced by Qwen3 0.6B) | LFM Open License v1.0 |
+| Qwen3 0.6B INT4 LiteRT-LM cleanup model (downloaded on demand, never bundled) | Apache-2.0 |
 | Oriserve Hinglish Apex Q8 community GGML conversion (downloaded on demand) | Apache-2.0; upstream Whisper MIT notices retained |
 | Oriserve Hinglish Swift Q8/FP16 community conversions (retired) | Apache-2.0; upstream Whisper MIT notices retained |
 | Handy Editor 350M Q4_K_M (retired) | LFM Open License v1.0 |
@@ -154,10 +154,7 @@ when inappropriate. This is visible correction memory, not model training, edito
 
 ## Current voice models
 
-Parakeet Unified (streaming English), Akshar v4 and Shruti (ARM64 Hindi/Hinglish),
-Oriserve Hinglish Apex (Roman Hinglish), Parakeet 110M CTC INT8 or TDT
-FP16 (English), Nemotron Q4 (multilingual), Moonshine Medium (English), or Android on-device recognition (Android
-12+ when available). Qwen3 1.7B INT8 is the only optional cleanup model and also cleans Hindi and Hinglish.
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
 Models download on demand with pinned size/hash checks. There is no external language detector or automatic
 engine switch. Apex writes Roman Hinglish itself. Nemotron keeps its original recognition and live preview,
 then writes Hindi in Roman letters in the final result. Downloaded recognizers format clear spoken decimals
@@ -175,8 +172,7 @@ change global sound volume. Phone acceptance is still required.
 
 See [current voice configuration](docs/VOICE_MODELS.md) for upgrade behavior and validation limits.
 
-Streaming diagnostics: Moonshine uses checked native calls with one fresh stream and one final flush;
-foreground failures show a short error message as well as the pill icon. Nemotron retains native
+Foreground failures show a short error message as well as the pill icon. Nemotron retains native
 English/Hindi/Automatic choices and reports the native failure stage and reason. Both modes worked in
 host checks; device-specific failures and phone accuracy remain unverified. See [recognizer checks](docs/STREAMING_RECOGNIZER_CHECKS.md).
 
@@ -184,4 +180,8 @@ host checks; device-specific failures and phone accuracy remain unverified. See 
 
 The default skin uses neutral primary controls and outlined graphite settings groups. Setup and voice download progress use a thin yellow line. The ASCII voice control retains its yellow highlights.
 
-Experimental voice choices include Nemotron Q6_K and Google ML Kit Basic (Android 12+, English or Hindi). Select a Basic language to request its system-managed model. Device measurements are pending.
+## Keyboard settings and voice refresh
+
+The voice picker offers ML Kit Basic (English or Hindi), Android on-device speech, Nemotron Q4, Oriserve Hinglish Apex and Parakeet TDT FP16. Optional Qwen3 0.6B INT4 cleanup uses a 345 MB CPU download. Simple phrases use local rules. Model edits have a two-second coroutine budget with validated fallback and preserved tail text. Native setup or cancellation can extend elapsed time.
+
+Settings use the reference device typography, 24dp smooth panels, inset dividers and rounded navigation glyphs. Removed Q6, Unified, CTC, Akshar, Shruti and Moonshine from selection. The new cleanup editor requires a fresh download and opt-in. Phone measurements remain pending.

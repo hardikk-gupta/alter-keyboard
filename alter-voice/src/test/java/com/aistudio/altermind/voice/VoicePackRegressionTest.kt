@@ -204,11 +204,10 @@ class VoicePackRegressionTest {
         val ids = Regex("\"id\": \"([^\"]+)\"").findAll(json).map { it.groupValues[1] }.toList()
         assertTrue(VoicePack.CLEANUP_MODEL in ids && APEX_HINGLISH_MODEL in ids)
         assertFalse("lfm25-350m-cleanup" in ids)
-        assertEquals(20, ids.size)
-        assertTrue("nemotron-3.5-streaming-q6" in ids)
-        assertEquals(4, ids.count { it.startsWith("$UNIFIED_MODEL-") })
-        assertTrue(ids.containsAll(listOf(AKSHAR_MODEL, "shruti-hindi")))
-        assertTrue(ids.all { it in retainedSpeechIds || it == VoicePack.CLEANUP_MODEL || it.startsWith("moonshine-en-medium-") || it.startsWith("$UNIFIED_MODEL-") })
+        assertEquals(setOf(APEX_HINGLISH_MODEL, NEMOTRON_MODEL, "parakeet-110m-tdt-fp16", VoicePack.CLEANUP_MODEL), ids.toSet())
+        listOf("akshar-v4", "shruti-hindi", "parakeet-unified-en-560ms", "moonshine-en-medium",
+            "parakeet-110m-ctc-int8", "nemotron-3.5-streaming-q6").forEach { assertTrue(retiredRecording(it)) }
+        assertFalse(retiredRecording("parakeet-110m-tdt-fp16"))
         assertFalse(json.contains("IndicXlit"))
         // Whisper appears only as Oriserve Apex's runtime family.
         assertEquals(1, Regex("\"family\": \"Whisper\"").findAll(json).count())

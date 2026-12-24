@@ -156,7 +156,7 @@ class RecordingRecoveryTest {
 
     @Test fun legacyRoutingDraftCannotResumeAsNativeParakeetAfterSetupChanges() = runTest {
         val saved = store()
-        val base = "parakeet-110m-ctc-int8"
+        val base = "parakeet-110m-tdt-fp16"
         val key = "auto-en-hi:$base"
         val draft = saved.begin(key)
         saved.append(draft.id, shortArrayOf(1000, 2000), 2)
